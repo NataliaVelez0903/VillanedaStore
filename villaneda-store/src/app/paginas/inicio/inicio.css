@@ -90,7 +90,7 @@
 .marca {
   display: grid;
   place-items: center;
-  height: 70px;
+  height: 100px;
   border-block: 0.2px solid #c7c1b4;
   border-radius: 4px;
   overflow: hidden;
