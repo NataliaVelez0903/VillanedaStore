@@ -124,7 +124,12 @@
 .beneficios { margin-top: var(--e4); }
 .beneficio { display: flex; align-items: center; gap: var(--e2); }
 .beneficio h3 { color: var(--dorado); font-family: var(--fuente-texto); font-size: 0.75rem; font-weight: 500; }
-.beneficio p { font-size: 0.8rem; color: var(--gris); }
+.beneficio p { 
+  
+  font-size: 0.8rem; 
+  color: var(--gris); 
+  mix-blend-mode: lighten; 
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 800px) {
