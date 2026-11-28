@@ -42,21 +42,21 @@ export class Inicio implements OnInit, OnDestroy {
       titulo2: 'DEFINEN TU TIEMPO',
       lema: 'TU ESTILO, TU MOMENTO.',
       texto: 'Descubre nuestra colección de relojes originales con estilo, calidad y garantía.',
-      imagen: 'img/hero.png',
+      imagen: 'img/productos/curren-grande.png',
     },
     {
       titulo1: 'NUEVA',
       titulo2: 'COLECCIÓN',
       lema: 'ACERO Y ELEGANCIA.',
       texto: 'Llegaron los modelos más recientes de nuestras marcas.',
-      imagen: 'img/hero.png',
+      imagen: 'img/productos/curren-grande.png',
     },
     {
       titulo1: 'OFERTAS',
       titulo2: 'DE TEMPORADA',
       lema: 'APROVECHA AHORA.',
       texto: 'Descuentos en referencias seleccionadas por tiempo limitado.',
-      imagen: 'img/hero.png',
+      imagen: 'img/productos/relojrojogrande.png',
     },
   ];
   protected readonly actual = signal(0);
@@ -65,9 +65,9 @@ export class Inicio implements OnInit, OnDestroy {
   protected readonly marcas = this.productos.obtenerMarcas().filter((marca) => marca.destacada).slice(0, 5);
   protected readonly ofertas = this.productos.obtenerDestacados();
   protected readonly beneficios: Beneficio[] = [
-    { icono: 'img/beneficio-original.png', titulo: 'PRODUCTOS ORIGINALES', texto: 'Todos nuestros relojes son 100% originales' },
-    { icono: 'img/beneficio-envio.png', titulo: 'ENVÍOS A TODO EL PAÍS', texto: 'Entregas rápidas y seguras' },
-    { icono: 'img/beneficio-garantia.png', titulo: 'GARANTÍA', texto: 'Garantía de 3 meses en todos los productos' },
+    { icono: 'img/beneficios/beneficio-original.png', titulo: 'PRODUCTOS ORIGINALES', texto: 'Todos nuestros relojes son 100% originales' },
+    { icono: 'img/beneficios/beneficio-envio.png', titulo: 'ENVÍOS A TODO EL PAÍS', texto: 'Entregas rápidas y seguras' },
+    { icono: 'img/beneficios/beneficio-garantia.png', titulo: 'GARANTÍA', texto: 'Garantía de 3 meses en todos los productos' },
   ];
 
   protected readonly precioFinal = calcularPrecioFinal;
