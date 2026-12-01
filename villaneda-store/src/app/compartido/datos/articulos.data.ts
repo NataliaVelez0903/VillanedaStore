@@ -10,7 +10,7 @@ export const ARTICULOS: Articulo[] = [
     fecha: '2026-10-28',
     autor: 'Equipo Villaneda',
     categoria: 'Guías',
-    imagen: 'img/blog/cuarzo-automatico.png',
+    imagen: 'img/articulos/articulo-cuarzo.png',
   },
   {
     id: 'cuidar-correa-cuero',
@@ -21,7 +21,7 @@ export const ARTICULOS: Articulo[] = [
     fecha: '2026-10-12',
     autor: 'Equipo Villaneda',
     categoria: 'Cuidado',
-    imagen: 'img/blog/correa-cuero.png',
+    imagen: '/img/articulos/articulo-cuero.png',
   },
   {
     id: 'resistencia-agua',
@@ -32,7 +32,7 @@ export const ARTICULOS: Articulo[] = [
     fecha: '2026-09-30',
     autor: 'Equipo Villaneda',
     categoria: 'Guías',
-    imagen: 'img/blog/resistencia-agua.png',
+    imagen: 'img/articulos/articulo-agua.png',
   },
   {
     id: 'reloj-segun-ocasion',
@@ -43,6 +43,6 @@ export const ARTICULOS: Articulo[] = [
     fecha: '2026-09-15',
     autor: 'Equipo Villaneda',
     categoria: 'Estilo',
-    imagen: 'img/blog/ocasion.png',
+    imagen: 'img/articulos/articulo-ocasion.png',
   },
 ];
