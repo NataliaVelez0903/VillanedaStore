@@ -171,7 +171,7 @@ Desde el footer se pueden restablecer las preferencias de cookies sin cerrar la 
 
 ## Diseño responsive
 
-Los módulos de registro, inicio de sesión, favoritos y cookies fueron revisados manualmente en los siguientes tamaños de pantalla:
+El 2 de diciembre de 2026 se comprobaron en navegador los anchos de Inicio, Relojes, Marcas, Ofertas, Blog, Contacto, Registro, Inicio de sesión, Favoritos, Carrito y 404, sin detectar desbordamiento horizontal en los siguientes tamaños:
 
 - 360 px: dispositivos móviles.
 - 768 px: tabletas.
@@ -191,27 +191,45 @@ npm test -- --watch=false
 
 | Módulo | Pruebas exitosas |
 |---|---:|
-| Registro de usuarios | 7/7 |
-| Inicio de sesión | 9/9 |
+| Registro de usuarios | 13/13 |
+| Inicio de sesión | 13/13 |
 | Servicio de autenticación | 11/11 |
-| Componente de favoritos | 1/1 |
+| Componente de favoritos | 2/2 |
 | Servicio de favoritos | 8/8 |
 | Consentimiento de cookies | 10/10 |
 | Auth Guard | 3/3 |
 | Invitado Guard | 4/4 |
-| Total | 53/53 |
+| Total | 64/64 |
 
 Todas las pruebas correspondientes a estos módulos fueron superadas correctamente.
 
 ### Resultados generales
 
-Última ejecución: 25 de noviembre de 2026.
+Última ejecución: 2 de diciembre de 2026.
 
-- Total de pruebas: 69.
-- Pruebas exitosas: 69.
+- Total de pruebas: 88, distribuidas en 19 archivos.
+- Pruebas exitosas: 88.
 - Pruebas fallidas: 0.
 
 Todas las pruebas automatizadas del proyecto fueron superadas correctamente.
+
+La revisión incluye la búsqueda desde el navbar hasta los resultados del catálogo y la eliminación del filtro; la selección de sede y actualización del mapa con coordenadas simuladas; permiso denegado, ubicación no disponible, tiempo agotado y navegador sin geolocalización; eventos de arrastre al carrito y de ordenación de favoritos; persistencia y botones alternativos.
+
+Estas pruebas usan Angular TestBed y un DOM simulado. No sustituyen la comprobación visual a 360, 768 y 1280 px, el gesto real de arrastre ni el permiso de ubicación en un navegador.
+
+### Comprobación en navegador del 2 de diciembre de 2026
+
+- Búsqueda de `Curren 8023` desde el menú móvil: un resultado; al quitar la búsqueda se recupera el catálogo.
+- Registro de una cuenta de prueba, login, redirección a favoritos y persistencia de sesión al recargar.
+- Arrastre real de un reloj al carrito; dos productos y total de $189.900 después de combinar el botón y el arrastre.
+- Arrastre real para reordenar favoritos, persistencia al recargar y alternativa con los botones en móvil.
+- Restablecimiento y rechazo de cookies: el banner desaparece al recargar y la sesión se conserva; después del cierre de sesión, favoritos vuelve a redirigir al login.
+- Contacto: cambio manual a Pereira y carga de su mapa. La solicitud de ubicación automática agotó el tiempo de espera y mostró el mensaje correspondiente, habilitando de nuevo el botón.
+- Inspección visual de Inicio en escritorio y móvil, Registro y detalle de producto en móvil, Favoritos en escritorio y Contacto en tableta.
+
+La estructura y los colores de Inicio y el detalle mantienen el diseño del mockup, con diferencias de tipografía, espaciado y algunas fotografías/precios de productos. La comparación no implica fidelidad exacta.
+
+Pendiente de comprobar en el navegador del equipo antes de sustentar: obtención de una ubicación real al conceder permiso y mensaje al rechazarlo. Ambos caminos se verificaron con datos simulados en las pruebas automatizadas; la ejecución real disponible solo permitió verificar el tiempo de espera y la selección manual.
 
 ## Compilación de producción
 
@@ -227,13 +245,13 @@ Los archivos generados se encuentran en:
 dist/villaneda-store/
 ```
 
-La compilación de producción fue ejecutada correctamente el 25 de noviembre de 2026.
+La compilación de producción fue ejecutada correctamente el 2 de diciembre de 2026.
 
 ## Control de versiones
 
 El proyecto utiliza Git y GitHub para el trabajo colaborativo.
 
-- `main`: versión final entregada.
+- `main`: rama destinada a la entrega final; integrar la versión validada antes de entregar.
 - `develop`: rama de integración del equipo.
 - `natalia-cuenta`: cuenta, autenticación, favoritos y cookies (Natalia).
 - `feature/estilo-inicial` y `feature/img-principales`: estructura, estilos e imágenes (Sebastián).

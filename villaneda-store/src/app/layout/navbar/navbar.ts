@@ -60,7 +60,7 @@ export class Navbar {
       campo.focus();
       return;
     }
-    this.router.navigate(['/relojes'], { queryParams: { busqueda: texto } });
+    this.router.navigate(['/relojes'], { queryParams: { buscar: texto } });
     campo.value = '';
   }
 
