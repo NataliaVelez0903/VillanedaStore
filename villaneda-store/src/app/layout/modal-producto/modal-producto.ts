@@ -1,6 +1,6 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, effect, HostListener, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { PrecioPipe } from '../../compartido/pipes/precio-pipe';
 import { calcularPrecioFinal, tieneDescuento } from '../../compartido/utilidades/precios';
 import { CarritoService } from '../../nucleo/servicios/carrito.service';
 import { FavoritosService } from '../../nucleo/servicios/favoritos.service';
@@ -11,7 +11,7 @@ import { ProductosService } from '../../nucleo/servicios/productos.service';
 /** Ventana con el detalle rápido de un producto (se abre desde Inicio, catálogo, ofertas…). */
 @Component({
   selector: 'app-modal-producto',
-  imports: [CurrencyPipe],
+  imports: [PrecioPipe],
   templateUrl: './modal-producto.html',
   styleUrl: './modal-producto.css',
 })
