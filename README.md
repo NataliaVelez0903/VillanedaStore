@@ -7,6 +7,47 @@ Villaneda Store es una aplicación web de comercio electrónico enfocada en la c
 
 El proyecto fue desarrollado con Angular como parte de un trabajo académico.
 
+## Integrantes
+
+| Integrante | Parte del proyecto |
+|---|---|
+| Natalia Velez Orjuela | Registro, inicio de sesión, guards, cookies y favoritos |
+| Sebastian Villaneda Gutierrez | Estructura, navbar, footer, Inicio, Marcas, Blog, Contacto, geolocalización y ventana de detalle |
+| Milerick Henao Parra | Catálogo (Relojes), Ofertas, carrito, tarjeta de producto, datos de productos y drag and drop |
+
+## Mockup original
+
+- Prototipo en Figma: https://www.figma.com/proto/ZnjZubFS4J79USQNXg7b1R/Sin-t%C3%ADtulo?node-id=3-3&page-id=0%3A1
+- Capturas: [`villaneda-store/public/mockup/`](villaneda-store/public/mockup/) — `imagen1Mockup.jpg` (Inicio) e `imagenProductoMockup.jpg` (detalle del producto)
+
+## Requisitos implementados
+
+Rutas relativas a `villaneda-store/src/app/`.
+
+| Requisito de la rúbrica | Dónde está |
+|---|---|
+| 4 menús con rutas propias: Inicio, Relojes, Marcas y Ofertas (más Blog y Contacto) | `app.routes.ts` · `layout/navbar` |
+| Un componente por vista y lazy loading | `paginas/*`, cargadas con `loadComponent` en `app.routes.ts` |
+| Navbar y footer reutilizables | `layout/navbar` · `layout/footer` |
+| Enlace activo resaltado | `routerLinkActive="activo"` en `layout/navbar/navbar.html` |
+| Ruta 404 | `paginas/pagina-no-encontrada` (ruta `**`) |
+| Formulario de registro (Reactive Forms y validaciones) | `paginas/cuenta/registro` · `nucleo/validadores/contrasenas-coinciden.ts` · `nucleo/servicios/auth.service.ts` |
+| Formulario de login | `paginas/cuenta/iniciar-sesion` · `nucleo/servicios/auth.service.ts` |
+| Ruta protegida con guard | `nucleo/guards/auth.guard.ts` (protege `/favoritos`) · `nucleo/guards/invitado.guard.ts` |
+| Cerrar sesión | Botón del navbar → `AuthService.cerrarSesion()` |
+| Cookies: guardar, leer y eliminar | `nucleo/servicios/cookies.service.ts` |
+| Banner de aceptación de cookies | `layout/banner-cookies` · `nucleo/servicios/consentimiento-cookies.service.ts` |
+| Geolocalización (sede más cercana, mapa, permiso denegado) | `nucleo/servicios/geolocalizacion.service.ts` · `paginas/contacto` |
+| Diseño responsive y menú hamburguesa | `styles.css` · `@media` de cada componente · `layout/navbar` |
+| Drag and drop: arrastrar al carrito | `paginas/catalogo` (Angular CDK) |
+| Drag and drop: ordenar favoritos | `paginas/favoritos` (Angular CDK) |
+| Carrito de compras | `paginas/carrito` · `nucleo/servicios/carrito.service.ts` |
+| Servicios para la lógica | `nucleo/servicios/*` |
+| Interfaces y tipado TypeScript | `compartido/modelos/*` |
+| Componentes reutilizables | `compartido/componentes/tarjeta-producto` · `layout/modal-producto` · `layout/notificacion-toast` |
+| Estilos sin duplicar (variables CSS) | `src/styles.css` |
+| Pruebas automatizadas | Archivos `*.spec.ts` (Vitest) |
+
 ## Tecnologías utilizadas
 
 - Angular 22
@@ -164,16 +205,14 @@ Todas las pruebas correspondientes a estos módulos fueron superadas correctamen
 
 ### Resultados generales
 
-### Resultados generales
-
 Última ejecución: 25 de noviembre de 2026.
 
 - Total de pruebas: 69.
 - Pruebas exitosas: 69.
 - Pruebas fallidas: 0.
 
-Todas las pruebas automatizadas del proyecto fueron
-superadas correctamente.
+Todas las pruebas automatizadas del proyecto fueron superadas correctamente.
+
 ## Compilación de producción
 
 Para generar la compilación:
@@ -194,8 +233,11 @@ La compilación de producción fue ejecutada correctamente el 25 de noviembre de
 
 El proyecto utiliza Git y GitHub para el trabajo colaborativo.
 
+- `main`: versión final entregada.
 - `develop`: rama de integración del equipo.
-- `natalia-cuenta`: rama de desarrollo de cuenta, autenticación, favoritos y cookies.
+- `natalia-cuenta`: cuenta, autenticación, favoritos y cookies (Natalia).
+- `feature/estilo-inicial` y `feature/img-principales`: estructura, estilos e imágenes (Sebastián).
+- `feature/productos-modelo-servicio`, `feature/detalle-producto-carrito` y `feature/catalogo-drag-drop`: productos, carrito, catálogo y drag and drop (Milerick).
 
 Los cambios se organizan mediante commits separados por funcionalidad y se integran mediante Pull Requests.
 

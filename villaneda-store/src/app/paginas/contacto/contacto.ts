@@ -84,7 +84,9 @@ export class Contacto {
   }
 
   /** Alternativa manual cuando el usuario no da permiso de ubicación. */
-  protected elegirSede(id: string): void {
+  /** Se llama al cambiar el selector de ciudad. */
+  protected elegirSede(evento: Event): void {
+    const id = (evento.target as HTMLSelectElement).value;
     const sede = this.sedes.find((s) => s.id === id);
     if (sede) {
       this.seleccionada.set(sede);

@@ -90,9 +90,9 @@
           <h3>{{ producto.nombre }}</h3>
           <small>{{ nombreMarca(producto.marca) }}</small>
           <div class="precios">
-            <span>{{ precioFinal(producto) | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</span>
+            <span>{{ precioFinal(producto) | precio }}</span>
             @if (producto.descuentoPorcentaje) {
-              <s>{{ producto.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</s>
+              <s>{{ producto.precio | precio }}</s>
             }
           </div>
           <button type="button" class="btn btn-borde" (click)="verOferta(producto)">Ver oferta</button>

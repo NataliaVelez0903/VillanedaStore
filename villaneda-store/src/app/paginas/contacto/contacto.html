@@ -84,7 +84,7 @@
 
       <div class="campo selector">
         <label for="sede">O elige una ciudad</label>
-        <select id="sede" [value]="seleccionada().id" (change)="elegirSede($any($event.target).value)">
+        <select id="sede" [value]="seleccionada().id" (change)="elegirSede($event)">
           @for (sede of sedes; track sede.id) {
             <option [value]="sede.id">{{ sede.ciudad }}</option>
           }
