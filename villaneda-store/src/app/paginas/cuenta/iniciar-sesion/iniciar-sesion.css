@@ -28,6 +28,8 @@ form {
   margin-top: var(--space-3);
 }
 
+/* Recordar sesión */
+
 .casilla {
   align-items: center;
   min-height: 44px;
@@ -50,4 +52,96 @@ form > p {
 
 button {
   min-height: 44px;
+}
+
+/* =========================================
+   Campos con iconos
+   ========================================= */
+
+.campo-icono,
+.campo-contrasena {
+  position: relative;
+  width: 100%;
+}
+
+.campo-icono input,
+.campo-contrasena input {
+  width: 100%;
+  min-height: 44px;
+  padding-left: 2.8rem;
+}
+
+.campo-contrasena input {
+  padding-right: 3.2rem;
+}
+
+/* Iconos del correo y candado */
+
+.icono-izquierdo {
+  position: absolute;
+  top: 50%;
+  left: 0.85rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+
+.icono-izquierdo svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================
+   Mostrar y ocultar contraseña
+   ========================================= */
+
+.boton-visibilidad {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.boton-visibilidad:hover {
+  color: var(--color-text);
+}
+
+.boton-visibilidad:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px;
+}
+
+.boton-visibilidad svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Evitar el ojo adicional de Microsoft Edge */
+
+.campo-contrasena input::-ms-reveal {
+  display: none;
 }
