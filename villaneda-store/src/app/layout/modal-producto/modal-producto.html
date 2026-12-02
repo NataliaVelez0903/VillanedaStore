@@ -14,9 +14,9 @@
       <small class="texto-suave">{{ nombreMarca(p.marca) }}</small>
       <h2 id="titulo-modal">{{ p.nombre }}</h2>
       <div class="precios">
-        <span class="precio">{{ precioFinal() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</span>
+        <span class="precio">{{ precioFinal() | precio }}</span>
         @if (conDescuento()) {
-          <s>{{ p.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</s>
+          <s>{{ p.precio | precio }}</s>
         }
       </div>
       <p>{{ p.descripcion }}</p>
