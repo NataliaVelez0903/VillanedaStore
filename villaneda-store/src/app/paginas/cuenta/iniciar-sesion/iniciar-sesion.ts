@@ -3,7 +3,6 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../nucleo/servicios/auth.service';
 
-
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-iniciar-sesion',
@@ -18,14 +17,21 @@ export class IniciarSesion {
   readonly ingresando = signal(false);
   readonly mensajeError = signal('');
 
+  // Control de visibilidad de la contraseña.
+  readonly mostrarContrasena = signal(false);
+
   readonly formulario = this.constructorFormulario.nonNullable.group({
-  correo: [
-    this.autenticacion.correoRecordado(),
-    [Validators.required, Validators.email],
-  ],
-  contrasena: ['', Validators.required],
-  recordar: [false],
-});
+    correo: [
+      this.autenticacion.correoRecordado(),
+      [Validators.required, Validators.email],
+    ],
+    contrasena: ['', Validators.required],
+    recordar: [false],
+  });
+
+  alternarContrasena(): void {
+    this.mostrarContrasena.update(valor => !valor);
+  }
 
   async iniciarSesion(): Promise<void> {
     if (this.ingresando()) return;
@@ -60,6 +66,8 @@ export class IniciarSesion {
         this.mensajeError.set('El correo o la contraseña son incorrectos.');
         return;
       }
+
+      this.mostrarContrasena.set(false);
 
       await this.router.navigateByUrl(destino);
     } catch {
